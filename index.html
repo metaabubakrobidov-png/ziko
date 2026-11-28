@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MEGA MEBEL — uyingiz uchun zamonaviy va sifatli mebellar">
+  <title>MEGA MEBEL | Mebel do‘koni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span data-i18n="topMessage">🚚 O‘zbekiston bo‘ylab yetkazib berish xizmati</span>
+      <span>☎ +998 90 123 45 67</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">MEGA<span>MEBEL</span></a>
+
+      <nav class="nav" id="nav">
+        <a href="#home" data-i18n="home">Bosh sahifa</a>
+        <a href="#products" data-i18n="catalog">Katalog</a>
+        <a href="#categories" data-i18n="categories">Kategoriyalar</a>
+        <a href="#sales" data-i18n="sales">Aksiyalar</a>
+        <a href="#about" data-i18n="about">Biz haqimizda</a>
+        <a href="#contact" data-i18n="contact">Aloqa</a>
+      </nav>
+
+      <div class="header-actions">
+        <select id="languageSelect" aria-label="Til">
+          <option value="uz">UZ</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+        <button class="icon-btn" id="themeToggle" title="Rejim">🌙</button>
+        <button class="icon-btn" id="favoritesBtn" title="Sevimlilar">♡ <span id="favoriteCount">0</span></button>
+        <button class="icon-btn" id="cartBtn" title="Savatcha">🛒 <span id="cartCount">0</span></button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="eyebrow" data-i18n="heroEyebrow">UYINGIZ UCHUN ENG YAXSHISI</span>
+          <h1 data-i18n="heroTitle">Uyingizga <span>qulaylik</span> va go‘zallik olib kiring</h1>
+          <p data-i18n="heroText">Zamonaviy dizayn, yuqori sifat va hamyonbop narxlardagi mebellar bir joyda.</p>
+          <div class="hero-buttons">
+            <a href="#products" class="btn btn-primary" data-i18n="shopNow">Xarid qilish →</a>
+            <a href="#categories" class="btn btn-outline" data-i18n="viewCategories">Kategoriyalar</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>500+</strong><small data-i18n="statProducts">Mahsulot</small></div>
+            <div><strong>10+</strong><small data-i18n="statYears">Yillik tajriba</small></div>
+            <div><strong>4.9/5</strong><small data-i18n="statRating">Mijozlar bahosi</small></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=85" alt="Zamonaviy mehmonxona mebellari">
+          <div class="hero-tag">✨ <span data-i18n="heroTag">Yangi kolleksiya</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container benefits-grid">
+        <div class="benefit"><span>🚚</span><div><b data-i18n="delivery">Tez yetkazib berish</b><small data-i18n="deliveryText">Manzilingizgacha</small></div></div>
+        <div class="benefit"><span>🛡️</span><div><b data-i18n="quality">Sifat kafolati</b><small data-i18n="qualityText">Ishonchli mahsulotlar</small></div></div>
+        <div class="benefit"><span>💳</span><div><b data-i18n="payment">Qulay to‘lov</b><small data-i18n="paymentText">Turli to‘lov usullari</small></div></div>
+        <div class="benefit"><span>🎁</span><div><b data-i18n="discount">Maxsus chegirmalar</b><small data-i18n="discountText">Har hafta yangi aksiya</small></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow" data-i18n="chooseFurniture">O‘ZINGIZGA MOSINI TANLANG</span><h2 data-i18n="popularCategories">Mashhur kategoriyalar</h2></div>
+          <a href="#products" class="text-link" data-i18n="allProducts">Barcha mahsulotlar →</a>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow" data-i18n="ourCollection">BIZNING KOLLEKSIYAMIZ</span><h2 data-i18n="allFurniture">Barcha mebellar</h2></div>
+          <span class="product-total" id="productTotal"></span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Mebel qidirish..." data-i18n-placeholder="searchPlaceholder">
+          </div>
+          <select id="categoryFilter" aria-label="Kategoriya">
+            <option value="all" data-i18n="allCategories">Barcha kategoriyalar</option>
+          </select>
+          <select id="sortSelect" aria-label="Saralash">
+            <option value="default" data-i18n="sortDefault">Saralash</option>
+            <option value="low" data-i18n="sortLow">Arzonidan qimmatiga</option>
+            <option value="high" data-i18n="sortHigh">Qimmatidan arzoniga</option>
+            <option value="rating" data-i18n="sortRating">Reyting bo‘yicha</option>
+          </select>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <p class="empty-message hidden" id="emptyMessage" data-i18n="emptyProducts">Mahsulot topilmadi.</p>
+      </div>
+    </section>
+
+    <section class="sale-banner" id="sales">
+      <div class="container sale-content">
+        <div>
+          <span class="eyebrow" data-i18n="specialOffer">MAXSUS TAKLIF</span>
+          <h2 data-i18n="saleTitle">Orzuingizdagi mebelni chegirma bilan xarid qiling!</h2>
+          <p data-i18n="saleText">Tanlangan mahsulotlarga 30% gacha chegirmalar.</p>
+          <a href="#products" class="btn btn-light" data-i18n="seeOffers">Aksiyalarni ko‘rish →</a>
+        </div>
+        <div class="sale-icon">🛋️</div>
+        <div class="sale-percent">-30%</div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=85" alt="Zamonaviy uy interyeri">
+        </div>
+        <div class="about-text">
+          <span class="eyebrow" data-i18n="whoWeAre">BIZ KIMMIZ?</span>
+          <h2 data-i18n="aboutTitle">MEGA MEBEL — qulaylik va sifat manzili</h2>
+          <p data-i18n="aboutText">Biz xonadoningizni yanada chiroyli va shinam qilish uchun zamonaviy, sifatli va qulay mebellarni taklif qilamiz. Har bir mahsulotni tanlashda dizayn va qulaylikka alohida e’tibor beramiz.</p>
+          <div class="about-points">
+            <p>✓ <span data-i18n="aboutPoint1">Sifatli materiallar</span></p>
+            <p>✓ <span data-i18n="aboutPoint2">Zamonaviy dizayn</span></p>
+            <p>✓ <span data-i18n="aboutPoint3">Mijozlar uchun qulay xizmat</span></p>
+          </div>
+          <a href="#contact" class="btn btn-primary" data-i18n="contactUs">Biz bilan bog‘lanish</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow" data-i18n="getInTouch">BIZ BILAN BOG‘LANING</span>
+          <h2 data-i18n="contactTitle">Savollaringiz bormi?</h2>
+          <p data-i18n="contactText">Bizga yozing yoki telefon orqali bog‘laning. Sizga yordam berishdan mamnunmiz.</p>
+          <div class="contact-info">
+            <p>📞 +998 90 123 45 67</p>
+            <p>📧 info@megamеbel.uz</p>
+            <p>📍 <span data-i18n="address">Toshkent, O‘zbekiston</span></p>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <input type="text" id="contactName" placeholder="Ismingiz" data-i18n-placeholder="yourName" required>
+          <input type="tel" id="contactPhone" placeholder="Telefon raqamingiz" data-i18n-placeholder="yourPhone" required>
+          <textarea id="contactMessage" rows="4" placeholder="Xabaringiz..." data-i18n-placeholder="yourMessage" required></textarea>
+          <button class="btn btn-primary" type="submit" data-i18n="sendMessage">Xabar yuborish</button>
+          <p id="contactStatus" class="form-status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo">MEGA<span>MEBEL</span></a>
+      <p data-i18n="footerText">Uyingiz uchun qulaylik va go‘zallik.</p>
+      <p>© <span id="year"></span> MEGA MEBEL. <span data-i18n="rights">Barcha huquqlar himoyalangan.</span></p>
+    </div>
+  </footer>
+
+  <!-- Mahsulot haqida modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content product-modal-content">
+      <button class="modal-close" data-close="productModal">×</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Savatcha modal -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content side-modal">
+      <button class="modal-close" data-close="cartModal">×</button>
+      <h2 data-i18n="yourCart">Savatchangiz</h2>
+      <div id="cartItems"></div>
+      <div class="cart-bottom">
+        <div class="cart-total"><span data-i18n="total">Jami:</span> <strong id="cartTotal">0 so‘m</strong></div>
+        <button class="btn btn-primary full-btn" id="checkoutBtn" data-i18n="checkout">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sevimlilar modal -->
+  <div class="modal" id="favoritesModal">
+    <div class="modal-content side-modal">
+      <button class="modal-close" data-close="favoritesModal">×</button>
+      <h2 data-i18n="yourFavorites">Sevimli mahsulotlar</h2>
+      <div id="favoriteItems"></div>
+    </div>
+  </div>
+
+  <!-- Buyurtma modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content checkout-content">
+      <button class="modal-close" data-close="checkoutModal">×</button>
+      <h2 data-i18n="orderTitle">Buyurtmani rasmiylashtirish</h2>
+      <form id="checkoutForm">
+        <input type="text" id="buyerName" placeholder="Ismingiz" data-i18n-placeholder="yourName" required>
+        <input type="tel" id="buyerPhone" placeholder="Telefon raqamingiz" data-i18n-placeholder="yourPhone" required>
+        <input type="text" id="buyerAddress" placeholder="Yetkazib berish manzili" data-i18n-placeholder="yourAddress" required>
+        <textarea id="buyerComment" rows="3" placeholder="Qo‘shimcha izoh (ixtiyoriy)" data-i18n-placeholder="comment"></textarea>
+        <button type="submit" class="btn btn-primary full-btn" data-i18n="confirmOrder">Buyurtmani tasdiqlash</button>
+      </form>
+      <p id="checkoutStatus" class="form-status"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
